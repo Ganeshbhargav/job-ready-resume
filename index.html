@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stop Sending This Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--i:#26103F;--y:#FFDD2D;--c:#FF5D6C}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--y);color:var(--i);font:500 16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}img{max-width:100%}
+.w{position:relative;max-width:1200px;margin:0 auto;padding:52px 18px;text-align:center;scroll-margin-top:70px}
+h2{font-size:clamp(32px,4.6vw,52px);font-weight:800;line-height:1.3;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:28px;text-wrap:balance}
+.v{display:inline-block;background:#fff;border:3px solid var(--i);padding:0 10px;transform:rotate(-2deg)}
+.btn{display:inline-block;background:var(--i);color:#fff;border-radius:14px;box-shadow:6px 6px 0 var(--c);font-weight:800;font-size:18px;text-transform:uppercase;text-decoration:none;text-align:center;padding:17px 30px;animation:nudge 2.8s ease-in-out infinite}
+.btn:hover{filter:brightness(1.3)}
+@keyframes nudge{0%,80%,100%{transform:none}85%{transform:translateX(-4px) rotate(-2deg)}92%{transform:translateX(4px) rotate(2deg)}}
+.dark,.white{box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);background:var(--bg)}
+.dark{--bg:var(--i);color:#fff}.white{--bg:#fff}.dark .v{color:var(--i)}.dark .btn{background:var(--y);color:var(--i)}
+.card{background:#fff;border:3px solid var(--i);border-radius:16px;box-shadow:6px 6px 0 var(--i);color:var(--i);text-align:left}
+.rv{transition:opacity .6s,transform .6s}.rv.wait{opacity:0;transform:translateY(30px)}
+.demo{background:#fff;text-align:center;font-weight:700;font-size:13px;padding:8px 14px}
+nav{display:none}
+
+header.w{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:24px;padding-bottom:30px;overflow:hidden;isolation:isolate}
+.kick{background:#fff;border:3px solid var(--i);border-radius:99px;padding:4px 16px;font-size:12px;font-weight:800;letter-spacing:.08em}
+h1{font-size:clamp(40px,11.4vw,80px);font-weight:800;line-height:1.24;letter-spacing:-.045em}
+h1 span{display:inline-block;white-space:nowrap}h1 .fix{background:var(--i);color:var(--y);padding:0 12px;animation:slam .7s .3s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes slam{from{opacity:0;transform:scale(1.8) rotate(-8deg)}}@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.lead{font-size:17px;font-weight:700;animation:up .8s ease both}.small{font-size:14px;font-weight:600}
+.art{position:relative;width:100%;max-width:520px;height:clamp(290px,88vw,480px);margin:8px 0}
+.rays{position:absolute;left:50%;top:50%;width:150vw;max-width:760px;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:repeating-conic-gradient(#FFC400 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 68%);mask:radial-gradient(circle,#000 30%,transparent 68%);animation:spin 50s linear infinite;z-index:-1}
+@keyframes spin{to{rotate:360deg}}
+.art img{position:absolute;height:auto;border:3px solid var(--i);background:#fff;transition:translate .25s ease-out}
+.art .l{left:1%;top:18%;width:36%;transform:rotate(-11deg)}.art .r{right:1%;top:18%;width:36%;transform:rotate(11deg)}
+.art .m{left:23%;top:3%;width:54%;box-shadow:12px 12px 0 var(--i);animation:float 4.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.tag,.stk{position:absolute;z-index:3;border:3px solid var(--i);font-weight:800;box-shadow:4px 4px 0 var(--i)}
+.tag{right:8%;top:-2%;background:var(--c);color:#fff;border-radius:99px;padding:6px 20px;font-size:21px;animation:float 2.5s ease-in-out infinite;rotate:8deg}
+.stk{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.25;bottom:0;animation:float 3s ease-in-out infinite}
+.stk.a{left:1%;background:#fff;rotate:-12deg}.stk.b{right:1%;background:#6FE7B7;rotate:12deg;animation-delay:1s}
+header .btn{width:100%;max-width:400px}
+.tape{overflow:hidden;padding:10px 0}.tape>div{background:var(--i);color:var(--y);font-weight:800;padding:12px 0;white-space:nowrap;transform:rotate(-2deg) scale(1.04)}
+.tape span{display:inline-block;animation:run 40s linear infinite}@keyframes run{to{transform:translateX(-33.333%)}}
+
+.chat{display:flex;flex-direction:column;gap:16px;text-align:left}
+.chat button{font:700 17px/1.45 Poppins,system-ui,sans-serif;text-align:left;cursor:pointer;color:var(--i);background:#fff;border:0;padding:15px 18px;max-width:88%;align-self:flex-start;border-radius:22px 22px 22px 4px;box-shadow:5px 5px 0 var(--y)}
+.chat button.r{align-self:flex-end;background:var(--c);border-radius:22px 22px 4px 22px;box-shadow:5px 5px 0 #fff}
+.chat button{width:88%}.ans{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1),opacity .35s,visibility .45s}.ans>span{display:block;overflow:hidden;min-height:0}.ans>span>span{display:block;margin-top:10px;padding-top:10px;border-top:2px dashed var(--i);font-size:14px}.chat [aria-expanded=true] .ans{grid-template-rows:1fr;opacity:1;visibility:visible}
+.chat .rv{transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}.chat .rv:nth-child(2){transition-delay:.12s}.chat .rv:nth-child(3){transition-delay:.24s}.chat .rv:nth-child(4){transition-delay:.36s}
+.hint{color:var(--y);font-weight:800;margin-bottom:22px}
+
+.four{display:grid;grid-template-columns:1fr 1fr;gap:14px}.four .card{padding:11px 11px 16px;transition:transform .25s}
+.four .card:nth-child(1){background:#FF9ECF}.four .card:nth-child(2){background:#6FE7B7}.four .card:nth-child(3){background:#9FD0FF}
+.thumb{display:block;width:100%;height:120px;object-fit:cover;object-position:top;border:2px solid var(--i);border-radius:10px;margin-bottom:8px}
+.four b{font-size:44px;line-height:1.15;font-weight:800}.four h3{font-size:15px;line-height:1.35}
+
+.swaps{display:grid;gap:22px}.swap{border:3px solid var(--i);border-radius:16px;overflow:hidden;box-shadow:7px 7px 0 var(--i);background:#fff;text-align:left}
+.swap p{padding:16px 18px}.swap small{display:block;font-weight:800;font-size:12px;text-transform:uppercase;margin-bottom:4px}
+.swap .old{background:#FFE3E6;color:#6B4C66}.swap .old s{text-decoration-color:var(--c);text-decoration-thickness:3px}.swap .new{font-weight:800;font-size:18px;border-top:3px solid var(--i)}
+
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:14px 18%}
+.rail figure{margin:0;flex:0 0 100%;scroll-snap-align:center;font-weight:800;transition:scale .3s,opacity .3s;scale:.9;opacity:.6}.rail figure.cur{scale:1;opacity:1}
+.rail img{display:block;width:100%;height:auto;border:3px solid var(--i);box-shadow:8px 8px 0 var(--i);border-radius:8px;margin-bottom:14px;background:#fff}
+.count{font-weight:800}
+
+.also{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));text-align:left}
+.also li{background:#fff;border:3px solid var(--i);border-radius:14px;box-shadow:5px 5px 0 var(--i);padding:16px 18px;font-size:14px}.also b{display:block;font-size:17px;font-weight:800}
+
+.path{list-style:none;padding:0;margin:0 auto;display:grid;gap:14px;text-align:left}
+.path li{display:flex;align-items:center;gap:12px}.path b{flex:0 0 74px;background:var(--y);color:var(--i);border-radius:99px;text-align:center;padding:9px 0;font-weight:800}
+.path span{flex:1;background:#fff;color:var(--i);border:3px solid var(--y);border-radius:14px;padding:12px 15px;font-weight:700;box-shadow:4px 4px 0 var(--c)}
+
+.price{max-width:520px;margin:0 auto;background:#fff;border:4px solid var(--i);box-shadow:12px 12px 0 var(--i);border-radius:22px;padding:28px 22px;display:flex;flex-direction:column}
+.price ul{list-style:none;padding:0;margin:14px 0 18px;text-align:left;font-weight:600;font-size:15px}.price li{padding:9px 0;border-bottom:2px dashed var(--i)}.price li:before{content:"✓ ";color:var(--c);font-weight:800}
+.big{font-size:70px;font-weight:800;line-height:1.15}
+
+.qa h2{margin-bottom:24px}.qlist{display:flex;flex-direction:column;gap:12px}.qlist .card{padding:16px 20px}summary{cursor:pointer;font-weight:800;min-height:28px}details p{padding-top:8px}
+.closer h2{color:var(--y)}.closer .btn{width:100%;max-width:380px}
+@media (max-width:759px){.price>div:first-child{order:2}}
+footer{text-align:center;font-size:14px;padding:28px 18px 110px}
+#bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:var(--i);color:#fff;border:2px solid var(--y);border-radius:18px;padding:8px 8px 8px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:22px;transform:translateY(170%);visibility:hidden;transition:.3s}
+#bar.show{transform:none;visibility:visible}#bar .btn{background:var(--y);color:var(--i);font-size:15px;padding:11px 18px}
+
+@media (min-width:760px){
+nav{display:block;position:sticky;top:0;z-index:20;background:var(--y);border-bottom:3px solid var(--i)}
+nav>div{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+nav b{font-size:20px;font-weight:800}nav span{display:none;gap:26px;font-size:15px}nav a{color:var(--i);text-decoration:none}nav .btn{color:#fff;font-size:15px;padding:10px 18px;animation:none}
+#bar{display:none}
+.w{padding:80px 32px}
+header.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto auto auto 1fr;column-gap:24px;row-gap:18px;text-align:left;justify-items:start;padding-top:32px;padding-bottom:48px}
+header>*{grid-column:1}.kick{grid-row:2}h1{grid-row:3;font-size:clamp(40px,5.9vw,80px)}.lead{grid-row:4;font-size:21px}header>.btn{grid-row:5}.small{grid-row:6}
+header .art{grid-area:1/2/-1/3;align-self:center;justify-self:center;height:clamp(420px,47vw,580px);max-width:560px}
+.stk{bottom:10%;width:96px;height:96px;font-size:14px}
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center;text-align:left}.split h2{font-size:clamp(40px,5vw,62px);margin-bottom:18px}
+.chat button{font-size:19px;max-width:80%;width:80%}#stuck{align-items:start}
+.four{grid-template-columns:repeat(4,1fr);gap:22px}.four .card{padding:20px 20px 28px}.thumb{height:190px}.four b{font-size:62px}.four h3{font-size:18px}
+.four .card:hover{transform:translateY(-10px) rotate(-1.5deg)}
+.swaps{grid-template-columns:repeat(3,1fr)}.swap{display:flex;flex-direction:column}.swap .new{flex:1}
+.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 22px;overflow:visible;margin:0;padding:0}
+.rail figure{scale:1;opacity:1;font-size:14px;transition:transform .25s}.rail figure:hover{transform:translateY(-10px) scale(1.06);position:relative;z-index:2}.rail img{box-shadow:5px 5px 0 var(--i);margin-bottom:10px}
+.count{display:none}
+.path{grid-template-columns:repeat(3,1fr);gap:20px}.path li{flex-direction:column;align-items:stretch;gap:0;text-align:center}.path b{flex:none;align-self:center;width:100px;margin-bottom:-12px;z-index:1;border:3px solid var(--i)}.path span{padding:28px 18px 20px}
+.price{max-width:980px;flex-direction:row;gap:44px;align-items:center;padding:44px}.price>div{flex:1}.price ul{margin:0;font-size:18px}.price li{padding:13px 0}
+.qa{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;text-align:left;align-items:start;max-width:1140px}
+footer{padding-bottom:32px}
+}
+@media (min-width:980px){nav span{display:flex}}
+
+
+.sub{margin:-16px 0 22px;color:var(--y);font-weight:800}
+.showroom{display:flex;flex-direction:column;gap:18px;min-width:0}
+.picks{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;min-width:0}
+.picks button{flex:0 0 auto;font:700 14px Poppins,system-ui,sans-serif;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid #5A4778;background:none;color:#fff;cursor:pointer}.picks button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--i)}
+#b3,#b4{display:none}
+.stage{display:flex;align-items:center;justify-content:center;gap:6px}
+.deck{position:relative;flex:0 1 300px;min-width:0}.deck img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
+#b1,#b2{position:absolute;inset:0;opacity:.45}#b1{transform:rotate(-7deg) translateX(-7%)}#b2{transform:rotate(7deg) translateX(7%)}
+#big{position:relative;box-shadow:0 0 0 4px var(--y),0 24px 60px rgba(0,0,0,.55)}#big.pop{animation:pop .4s ease}@keyframes pop{from{opacity:.2;transform:scale(.92) rotate(-2deg)}}
+.arr{flex:0 0 44px;height:44px;border-radius:50%;border:0;background:var(--c);color:var(--i);font:800 26px/1 Poppins,system-ui,sans-serif;cursor:pointer;z-index:2}
+.info span{display:inline-block;background:var(--c);color:var(--i);font-weight:800;border-radius:99px;padding:2px 14px}.info h3{font-size:26px;font-weight:800;line-height:1.3;margin:10px 0 4px}.info p{color:#D8CDEB;margin-bottom:20px}
+
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}
+.tile{min-width:0;border:3px solid var(--i);border-radius:22px;box-shadow:6px 6px 0 var(--i);padding:16px 15px;font-size:13px;color:var(--i)}.tile.wide{grid-column:1/-1}
+.tile h3{font-size:17px;font-weight:800;line-height:1.3;margin:8px 0 5px}.ico{display:inline-flex;width:46px;height:46px;border-radius:14px;background:#fff;border:3px solid var(--i);align-items:center;justify-content:center;font-size:22px;rotate:-6deg}
+.t-ink{background:var(--i);color:#fff}.t-ink .ico{background:var(--y)}.t-green{background:#6FE7B7}.t-coral{background:var(--c)}.t-blue{background:#9FD0FF}.t-pink{background:#FF9ECF}.t-white{background:#fff}.t-yellow{background:var(--y)}
+.say{margin-top:12px;background:#fff;color:var(--i);border:2px solid var(--i);border-radius:14px 14px 14px 3px;padding:9px 11px;font-weight:700}
+.verbs{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.verbs i{font-style:normal;font-weight:800;border:2px solid var(--i);border-radius:99px;padding:3px 12px;background:var(--y)}
+@media (max-width:759px){.tile.solo{grid-column:1/-1}}
+.meter{display:flex;gap:5px;margin-top:14px}.meter b{flex:1;height:20px;border:2px solid var(--i);border-radius:6px;background:var(--i);transform-origin:bottom;animation:grow 1.8s ease-in-out infinite alternate}.meter b:nth-child(n+8){background:#fff}@keyframes grow{from{transform:scaleY(.5)}}
+
+@media (min-width:760px){
+.showroom{gap:30px;text-align:center}
+.picks{flex-wrap:wrap;justify-content:center;overflow:visible;gap:8px;padding:0;max-width:920px;margin:0 auto}.picks button{min-height:38px;padding:6px 16px;font-size:13px;transition:border-color .2s}.picks button:hover{border-color:var(--y)}
+.stage{position:relative;overflow:hidden;padding:18px 0 34px}
+.deck{flex:0 0 300px}#b1,#b2,#b3,#b4{display:block;position:absolute;inset:0;opacity:1;filter:brightness(.62);cursor:pointer;transition:transform .35s,filter .25s}
+#b1{transform:translateX(-63%) scale(.86);z-index:1}#b2{transform:translateX(63%) scale(.86);z-index:1}#b3,#b4{display:none}#b1:hover,#b2:hover,#b3:hover,#b4:hover{filter:brightness(.85)}
+#big{z-index:2}.arr{position:absolute;top:50%;translate:0 -50%;flex:none;width:52px;height:52px;z-index:3}#prev{left:0}#next{right:0}
+.info h3{font-size:30px;margin:8px 0 0}.info p{margin-bottom:18px}
+.bento{grid-template-columns:repeat(4,1fr);gap:20px}.tile{padding:24px;font-size:15px;transition:transform .25s}.tile:hover{transform:translateY(-3px)}.path li{transition:transform .25s ease}.path li:hover{transform:translateY(-3px)}.tile.wide{grid-column:span 2}.tile h3{font-size:21px}
+}
+.dark .a{color:var(--y)}
+.deal{width:100%;max-width:400px;background:#fff;border:3px solid var(--i);border-radius:16px;padding:10px 14px 12px}.deal p b{font-size:30px;font-weight:800}.deal p s{opacity:.6;margin-right:8px}.deal ul{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;text-align:left;font-size:13px;font-weight:700}.deal li::before{content:'✓ ';color:var(--c);font-weight:800}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 auto}.pg{margin:0;min-width:0}.pg figcaption{font-weight:800;font-size:18px;margin-bottom:8px}
+.cv{display:block;position:relative;width:100%;padding:0;background:#fff;border:3px solid var(--i);border-radius:12px;overflow:hidden;box-shadow:5px 5px 0 var(--i);cursor:zoom-in}.cv img{display:block;width:100%;height:auto}
+.pin,.fx h3 i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:99px;background:var(--c);border:2px solid var(--i);color:var(--i);font:800 12px Poppins,system-ui,sans-serif}.pin{position:absolute;right:5px}
+.stamp{position:absolute;bottom:6px;right:6px;border:3px solid;border-radius:8px;padding:0 8px;background:#fff;font:800 13px Poppins,system-ui,sans-serif;rotate:-9deg}.stamp.bad{color:#C4243A}.stamp.good{color:#0B7F72}
+.tap{font-size:13px;font-weight:700;margin:16px 0}
+.fx{list-style:none;padding:0;margin:0 auto;max-width:900px;display:grid;gap:12px;text-align:left}.fx li{min-width:0;background:#fff;border:3px solid var(--i);border-radius:16px;box-shadow:5px 5px 0 var(--i);overflow:hidden}.fx h3{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;padding:10px 14px}.fx p{padding:9px 14px;font-size:15px}.fx .o{background:#FFE3E6;color:#6B4C66}.fx .n{font-weight:800}
+.src{font-size:12px;margin:16px auto 0;max-width:520px}
+#zoom{width:min(96vw,840px);max-height:92vh;padding:0;border:3px solid var(--i);border-radius:14px;background:#fff}#zoom img{display:block;width:100%;height:auto}#zoom button{position:sticky;top:0;width:100%;min-height:44px;border:0;background:var(--i);color:#fff;font:800 15px Poppins,system-ui,sans-serif;cursor:pointer}#zoom::backdrop{background:rgba(20,8,34,.8)}
+@media (min-width:760px){.ba{gap:32px}.fx{grid-template-columns:repeat(3,1fr);gap:18px}.pin{width:32px;height:32px;font-size:16px;right:12px}.stamp{font-size:20px;bottom:16px;right:16px}}
+@media (max-width:759px){
+.bento{gap:12px}.tile,.tile.wide,.tile.solo{grid-column:auto;padding:12px}.tile p,.tile .say,.tile .meter{display:none}.tile h3{font-size:14px;margin:6px 0 0}
+section.w{padding-top:36px;padding-bottom:36px}h2{margin-bottom:18px}#templates h2{margin-bottom:26px}
+.swaps{gap:12px}.swap p{padding:8px 14px}.swap .new{font-size:15px}.price li{padding:6px 0;font-size:14px}.chat{gap:10px}.four img{max-height:84px;object-fit:cover;object-position:top}
+#plan .path{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 4px 8px}#plan .path li{flex:0 0 68%;flex-direction:column;align-items:stretch;gap:8px;scroll-snap-align:start;text-align:center}#plan .path b{flex:none}
+}
+@media (min-width:1000px){.deck{flex-basis:370px}#b3,#b4{display:block}#b3{transform:translateX(-112%) scale(.72)}#b4{transform:translateX(112%) scale(.72)}#b3,#b4{filter:brightness(.45)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Demo preview: prices are samples and payment is not connected.</div>
+<nav><div><b>Stop Sending This Resume</b><span><a href="#inside">What’s inside</a><a href="#makeover">Before / After</a><a href="#templates">15 templates</a><a href="#plan">30-day plan</a><a href="#faq">FAQ</a></span><a class="btn" href="#price">Get it · ₹199</a></div></nav>
+
+<header class="w">
+<div class="kick">WAIT! BEFORE YOU APPLY</div>
+<h1><span>STOP SENDING</span><br><span class="fix">THIS RESUME.</span></h1>
+<p class="lead">ATS resumes + interview and salary toolkit</p>
+<div class="art"><div class="rays" aria-hidden="true"></div><img class="l" src="img/t5.jpg" width="330" height="466" alt="Software Developer resume template"><img class="r" src="img/t6.jpg" width="330" height="466" alt="Data Analyst resume template"><img class="m" src="img/cover.jpg" width="800" height="1133" alt="Cover of the ebook Stop Sending This Resume"><span class="tag">₹199</span><span class="stk a">15 ATS<br>resumes</span><span class="stk b">50 HR<br>answers</span></div>
+<a class="btn" href="#price">I want this →</a>
+<div class="deal small"><p><b>₹199</b> <s>₹499</s> <span>87-page toolkit</span></p><ul><li>15 resume templates</li><li>50 HR answers</li><li>10 cover letters</li><li>11 follow-up emails</li></ul></div>
+</header>
+<div class="tape" aria-hidden="true"><div><span>15 ATS RESUMES ★ 50 HR QUESTIONS ★ 20 PROBLEM FIXES ★ 10 COVER LETTERS ★ 11 EMAILS ★ 15 ATS RESUMES ★ 50 HR QUESTIONS ★ 20 PROBLEM FIXES ★ 10 COVER LETTERS ★ 11 EMAILS ★ 15 ATS RESUMES ★ 50 HR QUESTIONS ★ 20 PROBLEM FIXES ★ 10 COVER LETTERS ★ 11 EMAILS ★ </span></div></div>
+
+<section class="w dark split" id="stuck">
+<div><h2>Where are you <span class="a">stuck?</span></h2><p class="hint">Tap your problem to see the fix 👇</p></div>
+<div class="chat"><button class="b rv" aria-expanded="false">“I apply but get no calls.” 😶<span class="ans"><span><span>Fix: resume guide + ATS masterclass (Chapters 1 and 3)</span></span></span></button><button class="b r rv" aria-expanded="false">“I have nothing to write.” 😓<span class="ans"><span><span>Fix: fresher resume structure (Chapter 2)</span></span></span></button><button class="b rv" aria-expanded="false">“I freeze at the first question.” 😰<span class="ans"><span><span>Fix: 5 ready introductions (Chapter 6)</span></span></span></button><button class="b r rv" aria-expanded="false">“I don’t know what salary to ask.” 🤔<span class="ans"><span><span>Fix: ranges and scripts (Chapter 8)</span></span></span></button></div>
+</section>
+
+<section class="w" id="inside"><h2>Everything you need <span class="a">to get hired</span></h2><div class="four"><div class="card rv"><img class="thumb" src="img/t5.jpg" width="420" height="594" alt="" loading=lazy><b>15</b><h3>ATS-friendly resume templates</h3></div><div class="card rv"><img class="thumb" src="img/p-hr.jpg" width="420" height="594" alt="" loading=lazy><b>50</b><h3>HR questions with sample answers</h3></div><div class="card rv"><img class="thumb" src="img/p-cover.jpg" width="420" height="594" alt="" loading=lazy><b>10</b><h3>Cover letter templates</h3></div><div class="card rv"><img class="thumb" src="img/p-mail.jpg" width="420" height="594" alt="" loading=lazy><b>11</b><h3>Follow-up email templates</h3></div></div></section>
+
+<section class="w" id="makeover"><h2>Same person. <span class="v">Better resume.</span></h2>
+<div class="ba"><figure class="pg old"><figcaption>✗ Before</figcaption><button class="cv" aria-label="Enlarge the before resume"><img src="img/before.jpg" width="840" height="1185" alt="Aarav Mehta resume, before" loading="lazy"><i class="pin" style="top:19%">1</i><i class="pin" style="top:52%">2</i><i class="pin" style="top:73%">3</i><span class="stamp bad">IGNORED</span></button></figure><figure class="pg new"><figcaption>✓ After</figcaption><button class="cv" aria-label="Enlarge the after resume"><img src="img/after.jpg" width="840" height="1185" alt="Aarav Mehta resume, after" loading="lazy"><i class="pin" style="top:20%">1</i><i class="pin" style="top:45%">2</i><span class="stamp good">CLEAR ✓</span></button></figure></div>
+<p class="tap">Tap a resume to read it full size 🔍</p>
+<ol class="fx"><li><h3><i>1</i>Objective</h3><p class="o"><b>✗</b> <s>Seeking a good job in a reputed company.</s></p><p class="n"><b>✓</b> B.Com graduate (2026) with internship exposure to data entry, vendor coordination and MIS reporting.</p></li><li><h3><i>2</i>Work experience</h3><p class="o"><b>✗</b> <s>Did data entry. Handled vendors.</s></p><p class="n"><b>✓</b> Updated 300+ vendor records and removed duplicate entries.</p></li><li><h3><i>3</i>Personal details</h3><p class="o"><b>✗</b> <s>Father’s name, date of birth, marital status.</s></p><p class="n"><b>✓</b> Removed. The space goes to projects and achievements.</p></li></ol>
+<p class="src">“After” is Template 01 from the ebook. “Before” is our example of common mistakes for the same sample candidate.</p>
+<dialog id="zoom" aria-label="Full resume"><button aria-label="Close">✕ Close</button><img src="img/after.jpg" alt="" width="840" height="1185" loading="lazy"></dialog></section>
+
+<section class="w white" id="lines"><h2>Stop writing <span class="a">duties</span></h2><div class="swaps"><div class="swap rv"><p class="old"><small>✗ Stop writing</small><s>Responsible for calls</s></p><p class="new"><small>✓ Write this</small>Handled 50 customer calls a day with a 90% quality score</p></div><div class="swap rv"><p class="old"><small>✗ Stop writing</small><s>Made reports</s></p><p class="new"><small>✓ Write this</small>Automated a weekly sales report, saving 3 hours</p></div><div class="swap rv"><p class="old"><small>✗ Stop writing</small><s>Helped in hiring</s></p><p class="new"><small>✓ Write this</small>Screened 150 resumes and scheduled 40 interviews</p></div></div>
+<p style="margin:26px 0">The book has 20 of these. The figures are examples: use only your own true numbers.</p><a class="btn" href="#price">Fix my resume →</a></section>
+
+<section class="w dark" id="templates"><h2>15 templates. <span class="v">Find yours.</span></h2><p class="sub">Tap your role to preview it.</p>
+<div class="showroom"><div class="picks" role="group" aria-label="Choose a template"><button data-i="1" data-best="Graduates applying for trainee and office roles" aria-pressed="false">Fresher General</button><button data-i="2" data-best="BE/BTech freshers in core branches" aria-pressed="false">Fresher Engineering</button><button data-i="3" data-best="MBA freshers" aria-pressed="false">Fresher MBA</button><button data-i="4" data-best="Students seeking their first internship" aria-pressed="false">Internship</button><button data-i="5" data-best="Developers with 1–5 years" aria-pressed="true">Software Developer</button><button data-i="6" data-best="Entry to mid-level analysts" aria-pressed="false">Data Analyst</button><button data-i="7" data-best="Marketers with campaign results" aria-pressed="false">Digital Marketing</button><button data-i="8" data-best="Field, inside and retail sales" aria-pressed="false">Sales</button><button data-i="9" data-best="Accounts and finance roles" aria-pressed="false">Finance & Accounts</button><button data-i="10" data-best="Recruiters and HR generalists" aria-pressed="false">Human Resources</button><button data-i="11" data-best="BPO, KPO and support roles" aria-pressed="false">Customer Support</button><button data-i="12" data-best="Operations, logistics and supply chain" aria-pressed="false">Operations</button><button data-i="13" data-best="Early project managers and coordinators" aria-pressed="false">Project Manager</button><button data-i="14" data-best="People moving to a new field" aria-pressed="false">Career Change</button><button data-i="15" data-best="Anyone returning after a break" aria-pressed="false">Career Gap</button></div>
+<div class="stage"><button class="arr" id="prev" aria-label="Previous template">‹</button>
+<div class="deck"><img id="b3" src="img/t3.jpg" width="330" height="466" alt="" loading="lazy"><img id="b4" src="img/t7.jpg" width="330" height="466" alt="" loading="lazy"><img id="b1" src="img/t4.jpg" width="330" height="466" alt=""><img id="b2" src="img/t6.jpg" width="330" height="466" alt=""><img id="big" src="img/t5.jpg" width="330" height="466" alt="Software Developer resume template"></div>
+<button class="arr" id="next" aria-label="Next template">›</button></div>
+<div class="info" aria-live="polite"><span id="num">05 / 15</span><h3 id="tname">Software Developer</h3><p id="tbest">Developers with 1–5 years</p><a class="btn" href="#price">Get all 15 →</a></div></div>
+<div hidden><img src="img/t1.jpg" alt="" loading="lazy"><img src="img/t2.jpg" alt="" loading="lazy"><img src="img/t3.jpg" alt="" loading="lazy"><img src="img/t4.jpg" alt="" loading="lazy"><img src="img/t5.jpg" alt="" loading="lazy"><img src="img/t6.jpg" alt="" loading="lazy"><img src="img/t7.jpg" alt="" loading="lazy"><img src="img/t8.jpg" alt="" loading="lazy"><img src="img/t9.jpg" alt="" loading="lazy"><img src="img/t10.jpg" alt="" loading="lazy"><img src="img/t11.jpg" alt="" loading="lazy"><img src="img/t12.jpg" alt="" loading="lazy"><img src="img/t13.jpg" alt="" loading="lazy"><img src="img/t14.jpg" alt="" loading="lazy"><img src="img/t15.jpg" alt="" loading="lazy"></div></section>
+
+<section class="w" id="bonus"><h2>Plus <span class="a">8 power-ups</span></h2><div class="bento">
+<div class="tile wide t-ink rv"><span class="ico">💬</span><h3>Tell me about yourself</h3><p>5 sample answers and a fill-in version.</p><div class="say">“I am ___ with ___. Recently I ___, which resulted in ___.”</div></div>
+<div class="tile t-green rv"><span class="ico">💰</span><h3>Salary scripts</h3><p>Know what to say about CTC and low offers.</p><div class="say">“Could the fixed pay be closer to ₹___?”</div></div>
+<div class="tile t-coral rv"><span class="ico">🚨</span><h3>Fake job check</h3><p>Spot warning signs before you pay or share anything.</p><div class="say">Fees? OTP? PIN? Stop.</div></div>
+<div class="tile t-blue solo rv"><span class="ico">🤖</span><h3>ATS masterclass</h3><p>Safe formatting, keyword match and 15 mistakes with fixes.</p></div>
+<div class="tile wide t-white rv"><span class="ico">⚡</span><h3>100 action verbs</h3><p class="verbs"><i>Led</i><i>Built</i><i>Improved</i><i>Delivered</i><i>Analysed</i><i>Negotiated</i><i>Resolved</i><i>Automated</i><i>+92 more</i></p></div>
+<div class="tile t-pink rv"><span class="ico">🧩</span><h3>20 tough situations</h3><p>Career gap, low marks, mind going blank and more.</p></div>
+<div class="tile t-white rv"><span class="ico">✉️</span><h3>Ready messages</h3><p>LinkedIn, referral and recruiter notes to copy and edit.</p></div>
+<div class="tile wide t-yellow rv"><span class="ico">📝</span><h3>Workbook</h3><p>Score your resume, build STAR stories and compare offers.</p><div class="meter" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+</div></section>
+
+<section class="w dark" id="plan"><h2>Your 30-day <span class="a">job plan</span></h2><ol class="path" tabindex="0" aria-label="30-day plan, swipe to see all steps"><li class="rv"><b>1–3</b><span>Choose 2 target roles and study job ads</span></li><li class="rv"><b>4–7</b><span>Write your resume and LinkedIn profile</span></li><li class="rv"><b>8–14</b><span>Apply to matched jobs and ask for referrals</span></li><li class="rv"><b>15–21</b><span>Practise your introduction and HR answers</span></li><li class="rv"><b>22–26</b><span>Follow up and fix weak areas</span></li><li class="rv"><b>27–30</b><span>Review results and adjust</span></li></ol><p style="margin-top:30px"><a class="btn" href="#price">Start day 1 →</a></p></section>
+
+<section class="w" id="price"><div class="price rv">
+<div><ul><li>87-page job search toolkit</li><li>15 ATS-friendly resume templates</li><li>50 HR questions with sample answers</li><li>10 cover letters + 11 follow-up emails</li><li>Salary scripts and offer letter checklist</li><li>7-day interview and 30-day job plans</li></ul></div>
+<div><h3 style="font-size:24px;font-weight:800">The complete toolkit</h3><s style="display:block;margin-top:10px;font-size:22px">₹499</s><div class="big">₹199</div><p style="margin-bottom:18px">Sample price</p><a class="btn" id="buy" role="button" href="#price" style="width:100%">Buy now →</a><p id="note" role="status" style="margin-top:14px;font-weight:700"></p></div>
+</div></section>
+
+<section class="w qa" id="faq"><div><h2>Got <span class="a">questions?</span></h2></div><div class="qlist"><details class="card rv"><summary>I’m a fresher. Will this help?</summary><p>Yes. There is a full chapter for freshers, plus fresher, MBA, engineering and internship templates.</p></details><details class="card rv"><summary>Are the templates editable?</summary><p>Yes. Editable Word files and PDF previews come with the ebook.</p></details><details class="card rv"><summary>I have a career gap or changed fields.</summary><p>There are templates for both, with sample interview answers to go with them.</p></details><details class="card rv"><summary>Where do I start?</summary><p>Take the 2-minute diagnosis, fix your resume first, then prepare for interviews while you apply.</p></details></div></section>
+
+<section class="w dark closer"><h2>Your next application deserves a better resume.</h2><a class="btn" href="#price">I want this →</a></section>
+<footer>© 2027 Your Brand · hello@example.com</footer>
+<div id="bar"><span>₹199 <s style="font-size:14px;opacity:.7">₹499</s></span><a class="btn" href="#price">Get the book</a></div>
+
+<script>
+var $=function(s){return document.querySelectorAll(s)},id=function(i){return document.getElementById(i)};
+$('.chat button').forEach(function(b){b.onclick=function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')}});
+id('buy').onclick=function(e){e.preventDefault();id('note').textContent='This is a demo. No payment has been taken.'};
+var zm=id('zoom');$('.cv').forEach(function(c){c.onclick=function(){var i=c.querySelector('img'),z=zm.querySelector('img');z.src=i.src;z.alt=i.alt;zm.showModal();zm.scrollTop=0}});zm.onclick=function(){zm.close()};
+var picks=$('.picks button'),at=4;
+function go(n){at=(n+15)%15;var p=picks[at],big=id('big'),box=p.parentNode;
+picks.forEach(function(x){x.setAttribute('aria-pressed',x===p)});
+big.src='img/t'+(at+1)+'.jpg';big.alt=p.textContent+' resume template';id('b1').src='img/t'+((at+14)%15+1)+'.jpg';id('b2').src='img/t'+((at+1)%15+1)+'.jpg';id('b3').src='img/t'+((at+13)%15+1)+'.jpg';id('b4').src='img/t'+((at+2)%15+1)+'.jpg';
+big.classList.remove('pop');void big.offsetWidth;big.classList.add('pop');
+id('tname').textContent=p.textContent;id('tbest').textContent=p.dataset.best;id('num').textContent=('0'+(at+1)).slice(-2)+' / 15';
+box.scrollLeft=p.offsetLeft-box.offsetLeft-(box.clientWidth-p.offsetWidth)/2}
+[['b3',-2],['b1',-1],['b2',1],['b4',2]].forEach(function(s){id(s[0]).onclick=function(){go(at+s[1])}});
+picks.forEach(function(b,i){b.onclick=function(){go(i)}});id('prev').onclick=function(){go(at-1)};id('next').onclick=function(){go(at+1)};
+var sx=null,dk=document.querySelector('.deck');dk.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});dk.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(at+(d<0?1:-1))});
+go(4);
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target)}})});
+$('.rv').forEach(function(el){el.classList.add('wait');io.observe(el)});
+var seen={},bo=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.tagName]=e.isIntersecting});id('bar').classList.toggle('show',!seen.HEADER&&!seen.SECTION)});
+bo.observe(document.querySelector('header'));bo.observe(id('price'));
+}
+if(matchMedia('(min-width:760px) and (hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+var h=document.querySelector('header');h.addEventListener('mousemove',function(e){var r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('.art img').forEach(function(i){var d=i.classList.contains('m')?16:34;i.style.translate=(x*d)+'px '+(y*d)+'px'})})}
+</script>
+</body>
+</html>
